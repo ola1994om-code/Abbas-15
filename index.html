@@ -19,9 +19,11 @@ header{background:var(--primary);color:#1e3a8a;padding:10px;display:flex;justify
 .btn-logout{background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:.9rem;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .container{max-width:100%;margin:10px auto;padding:0 8px;box-sizing:border-box}
 .hidden{display:none!important}
-.tabs-container{display:flex;gap:6px;margin-bottom:12px}
-.tab-btn{flex:1;padding:10px 4px;text-align:center;font-size:.95rem;font-weight:bold;border-radius:6px;cursor:pointer;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;transition:.2s}
+.tabs-container{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{flex:1;min-width:75px;padding:10px 4px;text-align:center;font-size:.88rem;font-weight:bold;border-radius:6px;cursor:pointer;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;transition:.2s}
 .tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 6px rgba(0,0,0,.1)}
+.tab-btn.report-tab{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}
+.tab-btn.report-tab.active{background:#059669;color:#fff;border-color:#047857}
 .tab-btn.comp-tab{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
 .tab-btn.comp-tab.active{background:#dc2626;color:#fff;border-color:#991b1b}
 .filter-container{display:flex;gap:8px;margin-bottom:12px}
@@ -136,6 +138,42 @@ header{background:var(--primary);color:#1e3a8a;padding:10px;display:flex;justify
 .comp-piece-row.checked{background:#fffbeb;border-color:#f59e0b}
 .comp-piece-row.disabled-row{opacity:.55;background:#e2e8f0}
 .comp-modal-footer{padding:12px 14px;background:#f1f5f9;display:flex;gap:10px;border-top:1px solid #e2e8f0}
+
+/* تنسيقات التقرير اليومي والطباعة */
+.report-controls-box{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.report-date-input{flex:1;min-width:140px;padding:9px;border:2px solid #2563eb;border-radius:6px;font-size:1rem;font-weight:bold;color:#1e3a8a;text-align:center;background:#eff6ff}
+.btn-print-report{flex:1;min-width:130px;background:#1e3a8a;color:#fff;border:none;padding:10px 14px;border-radius:6px;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 6px rgba(30,58,138,.25)}
+.btn-print-report:active{background:#172554}
+.report-sheet{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.report-print-header{text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px}
+.report-print-header h2{margin:0;color:#1e3a8a;font-size:1.3rem;font-weight:900}
+.report-print-meta{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:.9rem;font-weight:bold;color:#334155;background:#f8fafc;padding:6px;border-radius:6px;border:1px solid #e2e8f0}
+.report-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.report-stat-card{background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:10px 4px;text-align:center}
+.report-stat-card.blue{background:#eff6ff;border-color:#93c5fd}
+.report-stat-card.amber{background:#fffbeb;border-color:#fcd34d}
+.report-stat-title{font-size:.78rem;font-weight:bold;color:#475569;margin-bottom:4px}
+.report-stat-num{font-size:1.2rem;font-weight:900;color:#065f46;direction:ltr}
+.report-stat-card.blue .report-stat-num{color:#1e3a8a}
+.report-stat-card.amber .report-stat-num{color:#b45309}
+.report-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.report-table th,.report-table td{border:1px solid #cbd5e1;padding:7px 4px;text-align:center}
+.report-table th{background:#1e3a8a;color:#fff;font-weight:bold}
+.report-table tr:nth-child(even){background:#f8fafc}
+.report-table tfoot td{background:#fef3c7;font-weight:900;color:#92400e;font-size:.92rem;border-top:2px solid #f59e0b}
+.report-signatures{display:none;margin-top:35px;justify-content:space-between;padding:0 20px;font-weight:bold;font-size:.95rem}
+
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff!important;padding:0!important;margin:0!important}
+  header,.tabs-container,#dept-banner,.no-print,#orders-filter-box,#tasks-container,#comp-log-section,#order-details-container,.comp-modal-overlay{display:none!important}
+  #main-app,.container,#daily-report-section{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+  .report-sheet{border:none!important;box-shadow:none!important;padding:0!important}
+  .report-table th{background:#1e3a8a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report-stat-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report-table tfoot td{background:#fef3c7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report-signatures{display:flex!important}
+}
 </style>
 </head>
 <body>
@@ -157,14 +195,15 @@ header{background:var(--primary);color:#1e3a8a;padding:10px;display:flex;justify
 </header>
 
 <div class="container" id="orders-list-container">
-<div style="background:var(--blue);color:#fff;padding:12px;border-radius:6px;text-align:center;margin-bottom:12px;font-size:1.1rem;font-weight:bold">
+<div id="dept-banner" style="background:var(--blue);color:#fff;padding:12px;border-radius:6px;text-align:center;margin-bottom:12px;font-size:1.1rem;font-weight:bold">
 لوحة تحكم قسم (<span id="user-role-display" style="color:#fde047"></span>)
 </div>
 
 <div class="tabs-container">
 <button class="tab-btn active" id="tab-active" onclick="switchTab('active')">الطلبات الحالية</button>
 <button class="tab-btn" id="tab-archive" onclick="switchTab('archive')">الأرشيف</button>
-<button class="tab-btn comp-tab" id="tab-comp-log" onclick="switchTab('comp-log')">سجل التعويضات</button>
+<button class="tab-btn report-tab" id="tab-daily-report" onclick="switchTab('daily-report')">التقرير اليومي</button>
+<button class="tab-btn comp-tab" id="tab-comp-log" onclick="switchTab('comp-log')">التعويضات</button>
 </div>
 
 <div id="orders-filter-box" class="filter-container">
@@ -182,6 +221,19 @@ header{background:var(--primary);color:#1e3a8a;padding:10px;display:flex;justify
 </div>
 
 <div id="tasks-container"><div class="empty-state"><h3>جاري تحميل الطلبات...</h3></div></div>
+
+<!-- قسم تقرير الإنتاج اليومي -->
+<div id="daily-report-section" class="hidden">
+<div class="report-controls-box no-print">
+<input type="date" id="report-date-picker" class="report-date-input" onchange="renderDailyReport()">
+<select id="report-worker-filter" class="report-date-input" style="flex:1;min-width:130px" onchange="renderDailyReport()">
+<option value="all">كل عمال القسم</option>
+<option value="mine">إنجازي الشخصي فقط</option>
+</select>
+<button type="button" class="btn-print-report" onclick="printDailyReport()">🖨️ طباعة التقرير</button>
+</div>
+<div id="daily-report-content"></div>
+</div>
 
 <div id="comp-log-section" class="hidden">
 <div class="filter-container">
@@ -262,6 +314,20 @@ let currentUser=null,currentOpenOrderId=null,currentTab='active',selectedCompRea
 function toEnDigits(str){
 if(str===null||str===undefined)return '';
 return String(str).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+
+function getTodayLocalISO(){
+let now=new Date();
+let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
+return `${y}-${m}-${d}`;
+}
+
+function toLocalYMD(dateVal){
+if(!dateVal)return '';
+let d=new Date(dateVal);
+if(isNaN(d.getTime()))return String(dateVal).split('T')[0];
+let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+return `${y}-${m}-${day}`;
 }
 
 async function sendCompanyNotification({category='production',department='',actor_name='',title='',summary='',ref_code='',amount=0,details={}}){
@@ -617,6 +683,8 @@ function logout(){sessionStorage.removeItem('workerUser');currentUser=null;docum
 function showMainApp(){
 document.getElementById('login-screen').style.display='none';document.getElementById('main-app').classList.remove('hidden');
 document.getElementById('user-welcome').innerText=currentUser.name;document.getElementById('user-role-display').innerText=currentUser.role;
+let datePicker=document.getElementById('report-date-picker');
+if(datePicker && !datePicker.value)datePicker.value=getTodayLocalISO();
 let searchEl=document.getElementById('main-search');
 if(searchEl)searchEl.placeholder=isPostManifestRole(currentUser.role)?'بحث (الزبون، الطلب، العنوان)':'بحث (الزبون، رقم الطلب)';
 renderOrdersList();
@@ -626,7 +694,9 @@ try{
 const[{data:oD},{data:cD}]=await Promise.all([supabaseClient.from('orders').select('*'),supabaseClient.from('customers').select('*')]);
 if(oD){db.orders=oD;localStorage.setItem('sys_orders',JSON.stringify(db.orders))}
 if(cD){db.customers=cD;localStorage.setItem('sys_customers',JSON.stringify(db.customers))}
-if(currentTab==='comp-log')renderCompLog();else renderOrdersList();
+if(currentTab==='comp-log')renderCompLog();
+else if(currentTab==='daily-report')renderDailyReport();
+else renderOrdersList();
 }catch(e){}
 }
 },30000);
@@ -636,13 +706,218 @@ function switchTab(tab){
 currentTab=tab;
 document.getElementById('tab-active').classList.toggle('active',tab==='active');
 document.getElementById('tab-archive').classList.toggle('active',tab==='archive');
+document.getElementById('tab-daily-report').classList.toggle('active',tab==='daily-report');
 document.getElementById('tab-comp-log').classList.toggle('active',tab==='comp-log');
-let isC=(tab==='comp-log');
-document.getElementById('orders-filter-box').classList.toggle('hidden',isC);
-document.getElementById('tasks-container').classList.toggle('hidden',isC);
-document.getElementById('comp-log-section').classList.toggle('hidden',!isC);
-if(isC)refreshAndRenderCompLog();else renderOrdersList();
+
+let isOrders=(tab==='active'||tab==='archive');
+let isReport=(tab==='daily-report');
+let isComp=(tab==='comp-log');
+
+document.getElementById('orders-filter-box').classList.toggle('hidden',!isOrders);
+document.getElementById('tasks-container').classList.toggle('hidden',!isOrders);
+document.getElementById('daily-report-section').classList.toggle('hidden',!isReport);
+document.getElementById('comp-log-section').classList.toggle('hidden',!isComp);
+
+if(isComp)refreshAndRenderCompLog();
+else if(isReport)refreshAndRenderDailyReport();
+else renderOrdersList();
 }
+
+/* ==================== منطق تقرير الإنتاج اليومي ==================== */
+async function refreshAndRenderDailyReport(){
+let dp=document.getElementById('report-date-picker');
+if(dp && !dp.value)dp.value=getTodayLocalISO();
+renderDailyReport();
+try{
+const[{data:oD},{data:cD}]=await Promise.all([supabaseClient.from('orders').select('*'),supabaseClient.from('customers').select('*')]);
+if(oD){db.orders=oD;localStorage.setItem('sys_orders',JSON.stringify(db.orders))}
+if(cD){db.customers=cD;localStorage.setItem('sys_customers',JSON.stringify(db.customers))}
+if(currentTab==='daily-report')renderDailyReport();
+}catch(e){}
+}
+
+function getPieceStageDetailForRole(piece,role){
+let ck=getCanonicalStageKey(role,piece);
+if(piece.stageDetails){
+if(piece.stageDetails[role])return piece.stageDetails[role];
+if(piece.stageDetails[ck])return piece.stageDetails[ck];
+for(let k of Object.keys(piece.stageDetails)){
+if(rolesMatch(k,role))return piece.stageDetails[k];
+}
+}
+return null;
+}
+
+function renderDailyReport(){
+let cont=document.getElementById('daily-report-content');
+if(!cont || !currentUser)return;
+
+let dp=document.getElementById('report-date-picker');
+let targetDate=(dp && dp.value)?dp.value:getTodayLocalISO();
+let workerFilter=(document.getElementById('report-worker-filter')||{}).value||'all';
+let role=currentUser.role;
+let myNormName=normalizeString(currentUser.name);
+
+let reportRows=[];
+let grandPieces=0,grandArea=0,grandOrdersSet=new Set();
+
+db.orders.forEach(order=>{
+if(!order.pieces || !Array.isArray(order.pieces) || !order.pieces.length)return;
+if(isProductionOrderRole(role) && !canAccessProductionOrder(order,role))return;
+
+let orderPiecesCount=0,orderAreaSum=0,workersSet=new Set(),lastTime='';
+
+order.pieces.forEach((piece,pIdx)=>{
+if(!pieceNeedsWorkerRole(order,piece,role))return;
+let det=getPieceStageDetailForRole(piece,role);
+if(!det || !det.time)return;
+
+let detDate=toLocalYMD(det.time);
+if(detDate!==targetDate)return;
+
+let doneQty=Number(det.qtyDone);
+if(isNaN(doneQty)||doneQty<=0)doneQty=getPieceDoneQty(piece,role,order,pIdx);
+if(doneQty<=0)return;
+
+if(workerFilter==='mine' && normalizeString(det.by||'')!==myNormName)return;
+
+orderPiecesCount+=doneQty;
+orderAreaSum+=getPieceArea(piece,doneQty);
+if(det.by)workersSet.add(det.by);
+if(det.time && (!lastTime || new Date(det.time)>new Date(lastTime)))lastTime=det.time;
+});
+
+if(orderPiecesCount>0){
+grandOrdersSet.add(String(order.id));
+grandPieces+=orderPiecesCount;
+grandArea+=orderAreaSum;
+
+let cName=(db.customers.find(c=>String(c.id)===String(order.cid))||{}).name||'غير محدد';
+let thick=getDisplayThickness(order);
+let specStr='عادي';
+if(order.orderType==='labor' && order.rawSpecs)specStr=`أجور (${order.rawSpecs.desc||'-'})`;
+else if(order.rawSpecs){
+let st=order.rawSpecs.struct||'مفرد',t1=order.rawSpecs.type1||'عادي',c1=(order.rawSpecs.color1||'شفاف').trim();
+specStr=`${st} - ${t1} (${c1})`;
+}
+let timeFormatted='-';
+if(lastTime){
+let dObj=new Date(lastTime);
+if(!isNaN(dObj.getTime()))timeFormatted=dObj.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+reportRows.push({
+orderId:order.id,
+customerName:cName,
+thickness:thick,
+spec:specStr,
+piecesCount:orderPiecesCount,
+area:orderAreaSum,
+workers:Array.from(workersSet).join('، ')||'-',
+time:timeFormatted,
+rawTime:lastTime
+});
+}
+});
+
+reportRows.sort((a,b)=>new Date(a.rawTime||0)-new Date(b.rawTime||0));
+
+let dateDisplay=targetDate;
+let dObj=new Date(targetDate+'T00:00:00');
+if(!isNaN(dObj.getTime())){
+let days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+dateDisplay=`${days[dObj.getDay()]} ${dObj.getDate()}/${dObj.getMonth()+1}/${dObj.getFullYear()}`;
+}
+
+let tableBodyHTML='';
+if(reportRows.length===0){
+tableBodyHTML=`<tr><td colspan="7" style="padding:25px;color:#64748b;font-weight:bold;font-size:1rem">لا يوجد إنتاج مسجل لقسم (${escapeHTML(role)}) في تاريخ <span style="direction:ltr;display:inline-block">${targetDate}</span></td></tr>`;
+}else{
+tableBodyHTML=reportRows.map((r,idx)=>`
+<tr>
+<td style="font-weight:bold;color:#1e3a8a">${idx+1}</td>
+<td style="font-weight:900;color:#dc2626;direction:ltr">#${escapeHTML(r.orderId)}</td>
+<td style="font-weight:900;color:#0f172a">${escapeHTML(r.customerName)}</td>
+<td style="font-weight:bold;color:#059669;direction:ltr">${escapeHTML(r.thickness)} mm<div style="font-size:.72rem;color:#475569;direction:rtl">${escapeHTML(r.spec)}</div></td>
+<td style="font-weight:900;font-size:.95rem">${r.piecesCount}</td>
+<td style="font-weight:900;color:#1e3a8a;direction:ltr">${r.area.toFixed(2)}</td>
+<td style="font-size:.8rem;font-weight:bold;color:#334155">${escapeHTML(r.workers)}<div style="font-size:.72rem;color:#64748b;direction:ltr">${r.time}</div></td>
+</tr>
+`).join('');
+}
+
+let tableFootHTML=reportRows.length>0?`
+<tfoot>
+<tr>
+<td colspan="4">المجموع الإجمالي للإنتاج اليومي (${grandOrdersSet.size} طلب)</td>
+<td>${grandPieces} قطعة</td>
+<td style="direction:ltr">${grandArea.toFixed(2)} m²</td>
+<td>-</td>
+</tr>
+</tfoot>
+`:'';
+
+let printTimeNow=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
+cont.innerHTML=`
+<div class="report-sheet" id="printable-report-area">
+<div class="report-print-header">
+<h2>معمل أبو حسام للزجاج — تقرير الإنتاج اليومي</h2>
+<div class="report-print-meta">
+<span><b>القسم:</b> ${escapeHTML(role)}</span>
+<span><b>التاريخ:</b> <span style="direction:ltr;display:inline-block">${dateDisplay}</span></span>
+<span><b>النطاق:</b> ${workerFilter==='mine'?'إنجاز '+escapeHTML(currentUser.name):'كامل القسم'}</span>
+<span><b>وقت الطباعة:</b> <span style="direction:ltr;display:inline-block">${printTimeNow}</span></span>
+</div>
+</div>
+
+<div class="report-stats-grid">
+<div class="report-stat-card blue">
+<div class="report-stat-title">عدد الطلبات المنجزة</div>
+<div class="report-stat-num">${grandOrdersSet.size}</div>
+</div>
+<div class="report-stat-card amber">
+<div class="report-stat-title">إجمالي القطع المنجزة</div>
+<div class="report-stat-num">${grandPieces}</div>
+</div>
+<div class="report-stat-card">
+<div class="report-stat-title">إجمالي الأمتار (m²)</div>
+<div class="report-stat-num">${grandArea.toFixed(2)}</div>
+</div>
+</div>
+
+<div style="overflow-x:auto">
+<table class="report-table">
+<thead>
+<tr>
+<th style="width:7%">#</th>
+<th style="width:13%">الطلب</th>
+<th style="width:22%">الزبون</th>
+<th style="width:20%">السماكة والمواصفات</th>
+<th style="width:11%">القطع</th>
+<th style="width:13%">المساحة m²</th>
+<th style="width:14%">العامل / الوقت</th>
+</tr>
+</thead>
+<tbody>
+${tableBodyHTML}
+</tbody>
+${tableFootHTML}
+</table>
+</div>
+
+<div class="report-signatures">
+<div>توقيع مسؤول القسم (${escapeHTML(currentUser.name)}): ..........................</div>
+<div>توقيع مدير الإنتاج / الإدارة: ..........................</div>
+</div>
+</div>
+`;
+}
+
+function printDailyReport(){
+window.print();
+}
+/* =================================================================== */
 
 async function refreshAndRenderCompLog(){
 renderCompLog();
@@ -765,7 +1040,9 @@ cont.innerHTML=`<div class="empty-state"><h3>${msg}</h3></div>`;
 function closeOrderDetails(){
 if(orderNavigationHistory.length>0){currentOpenOrderId=orderNavigationHistory.pop();renderOrderPiecesUI();return}
 currentOpenOrderId=null;document.getElementById('order-details-container').classList.add('hidden');document.getElementById('orders-list-container').classList.remove('hidden');
-if(currentTab==='comp-log')renderCompLog();else renderOrdersList();
+if(currentTab==='comp-log')renderCompLog();
+else if(currentTab==='daily-report')renderDailyReport();
+else renderOrdersList();
 }
 
 async function openOrderDetails(orderId,isFromScrap=false){
